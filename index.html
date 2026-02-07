@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="manifest" href="manifest.json">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOTRA MON SOUTRALI - Bouaké</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin:0; padding:0; background:#e0f7f7; }
+        .header { position: fixed; top:0; width:100%; background:#00bcd4; color:white; padding:15px; text-align:center; font-size:22px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 100; }
+        .container { padding:90px 20px 20px 20px; }
+        .button-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:15px; }
+        .card-button { background:white; border-radius:15px; padding:20px; text-align:center; box-shadow:0 4px 8px rgba(0,0,0,0.15); cursor:pointer; transition: transform 0.2s, box-shadow 0.2s; }
+        .card-button:hover { transform: translateY(-5px); box-shadow:0 8px 15px rgba(0,0,0,0.25); }
+        .card-button img { width:60px; height:60px; margin-bottom:10px; }
+        .screen { display:none; padding:20px; animation: fadeIn 0.3s ease-in-out; }
+        .screen.active { display:block; }
+        @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+        input, select, textarea { width:100%; padding:10px; margin:8px 0; border-radius:8px; border:1px solid #ccc; }
+        button.submit { background:#00bcd4; color:white; padding:12px; border:none; border-radius:8px; cursor:pointer; width:100%; margin-top:10px; font-size:16px; }
+        .button-back { background:#00bcd4; color:white; padding:10px 15px; border:none; border-radius:8px; cursor:pointer; margin-bottom:15px; font-size:14px; }
+        ul { list-style:none; padding:0; }
+        li { background:white; margin:8px 0; padding:12px; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1); cursor:pointer; transition: background 0.2s; }
+        li:hover { background:#b2ebf2; }
+        .card-block { background:white; border-radius:15px; padding:20px; box-shadow:0 4px 10px rgba(0,0,0,0.15); margin-top:20px; }
+        .status-active { color: #00bfa5; font-weight:bold; }
+        .status-pending { color: orange; font-weight:bold; }
+        .status-expired { color: red; font-weight:bold; }
+        .notifications { background:#fff9c4; border-radius:12px; padding:15px; margin-top:20px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="header">SOTRA MON SOUTRALI</div>
+
+    <div class="container">
+        <div id="home" class="screen active">
+            <div class="button-grid">
+                <div class="card-button" onclick="showScreen('lines')"><img src="Lignes.png" alt="Lignes"><br>Lignes</div>
+                <div class="card-button" onclick="showScreen('route')"><img src="Itineraire.png" alt="Itinéraire"><br>Itinéraire</div>
+                <div class="card-button" onclick="showScreen('card')"><img src="Carte_SOTRA.png" alt="Demande Carte"><br>Demande Carte</div>
+                <div class="card-button" onclick="showScreen('myCard')"><img src="Carte_SOTRA.png" alt="Ma Carte"><br>Ma Carte</div>
+                <div class="card-button" onclick="showScreen('favorites')"><img src="Favoris.png" alt="Favoris"><br>Favoris</div>
+                <div class="card-button" onclick="showScreen('traffic')"><img src="Infos_Trafic.png" alt="Infos Trafics"><br>Infos Trafic</div>
+                <div class="card-button" onclick="showScreen('profile')"><img src="Profil.png" alt="Profil"><br>Profil</div>
+            </div>
+
+            <div class="card-block" style="background:green; margin-top:20px; text-align:center;">
+                <h2 style="margin-bottom:10px;">À propos de l'application</h2>
+                <p style="font-size:16px; margin-bottom:15px;">Bienvenue dans <b>SOTRA MON SOUTRALI – Bouaké</b>, l'application officielle pour tous les usagers de la SOTRA à Bouaké.</p>
+                <ul style="text-align:left; display:inline-block; margin:0; padding-left:20px; font-size:15px;">
+                    <li>🚌 Consulter en temps réel les <b>lignes et itinéraires</b>.</li>
+                    <li>💳 Vérifier la <b>validité et le statut</b> de votre carte SOTRA.</li>
+                    <li>📄 Faire une <b>demande de carte</b> facilement depuis votre téléphone.</li>
+                    <li>⚠ Suivre toutes les <b>infos trafic et alertes</b> en direct.</li>
+                    <li>⭐ Gérer vos <b>favoris et votre profil utilisateur</b> simplement.</li>
+                </ul>
+                <p style="margin-top:15px; font-size:14px;">Toutes les informations sont mises à jour automatiquement pour garantir les données les plus fiables et en temps réel.</p>
+            </div>
+
+            <div id="notifications" class="notifications">Chargement des notifications...</div>
+        </div>
+
+        <!-- Écran Lignes -->
+        <div id="lines" class="screen">
+            <button class="button-back" onclick="showScreen('home')">⬅ Retour</button>
+            <h3>Lignes SOTRA - Bouaké</h3>
+            <!-- Contenu Lignes -->
+        </div>
+
+        <!-- Écran Itinéraire -->
+        <div id="route" class="screen">
+            <button class="button-back" onclick="showScreen('home')">⬅ Retour</button>
+            <h3>Itinéraire</h3>
+            <!-- Contenu Itinéraire -->
+        </div>
+
+        <!-- Écran Demande Carte -->
+        <div id="card" class="screen">
+            <button class="button-back" onclick="showScreen('home')">⬅ Retour</button>
+            <h3>Demande de Carte SOTRA</h3>
+            <!-- Contenu Demande Carte -->
+        </div>
+
+        <!-- Écran Ma Carte -->
+        <div id="myCard" class="screen">
+            <button class="button-back" onclick="showScreen('home')">⬅ Retour</button>
+            <h3>Ma Carte</h3>
+            <!-- Contenu Ma Carte -->
+        </div>
+
+        <!-- Écran Favoris -->
+        <div id="favorites" class="screen">
+            <button class="button-back" onclick="showScreen('home')">⬅ Retour</button>
+            <h3>Favoris</h3>
+            <!-- Contenu Favoris -->
+        </div>
+
+        <!-- Écran Trafic -->
+        <div id="traffic" class="screen">
+            <button class="button-back" onclick="showScreen('home')">⬅ Retour</button>
+            <h3>Infos Trafic</h3>
+            <!-- Contenu Trafic -->
+        </div>
+
+        <!-- Écran Profil -->
+        <div id="profile" class="screen">
+            <button class="button-back" onclick="showScreen('home')">⬅ Retour</button>
+            <h3>Profil</h3>
+            <!-- Contenu Profil -->
+        </div>
+
+    </div>
+
+    <script>
+        const API_BASE = 'http://IP_SOTRA'; // Remplacer par l'URL/IP de l'API fournie par SOTRA
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        async function fetchAPI(endpoint, options={}) {
+            try { let res = await fetch(`${API_BASE}${endpoint}`, options); if(!res.ok) throw new Error('Erreur serveur'); return await res.json(); }
+            catch(err){ console.error(err); return null; }
+        }
+
+        async function refreshAllData() {
+            await checkCardValidity();
+            await loadLines();
+            await loadTraffic();
+            await loadNotifications();
+        }
+
+        async function loadNotifications() {
+            let notif = await fetchAPI('/notifications');
+            let container = document.getElementById('notifications');
+            if(notif && notif.length > 0){
+                container.innerHTML = '';
+                notif.forEach(n => { let div = document.createElement('div'); div.textContent = `⚠ ${n.message}`; container.appendChild(div); });
+            } else {
+                container.textContent = 'Aucune notification pour le moment.';
+            }
+        }
+
+        setInterval(refreshAllData, 60000); // Toutes les 60 secondes
+        refreshAllData();
+    </script>
+</body>
+</html>
