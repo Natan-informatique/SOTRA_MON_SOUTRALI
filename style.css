@@ -1,0 +1,10 @@
+.button-back {
+    background:#00bcd4;
+    color:white;
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-bottom:15px;
+    font-size:14px;
+}
